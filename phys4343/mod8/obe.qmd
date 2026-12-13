@@ -88,30 +88,284 @@ $$
   = -\gamma \rho_{ee}.
 $$
 
+
 #### Relaxation of the coherences
 
-The off-diagonal elements represent **quantum coherence** between the states, and coherence is lost when population decays. A more rigorous derivation requires quantized-field perturbation theory, but the well-established result is:
+The off-diagonal density-matrix elements describe **quantum coherence** between the excited and ground states. Spontaneous emission destroys this coherence, but at a different rate than the excited-state population.
+
+Recall that the excited-state population decays exponentially,
 
 $$
+\rho_{ee}(t)=\rho_{ee}(0)e^{-\gamma t}.
+$$
+
+The corresponding **probability amplitude** of the surviving excited-state component therefore decays as $e^{-\gamma t/2}$.
+
+At the same time, spontaneous emission transfers population into the ground state. However, photons are emitted at random times, so the newly populated ground-state components do not have a well-defined phase relative to the original coherent superposition. They contribute to the ground-state population, but not to the original coherence.
+
+Consequently, the coherence decays at **half the excited-state population decay rate**:
+
+$$
+\boxed{
 \left(\frac{\partial \rho_{eg}}{\partial t}\right)_{\mathrm{spont.dec.}}
   = -\frac{\gamma}{2}\rho_{eg},
 \qquad
 \left(\frac{\partial \rho_{ge}}{\partial t}\right)_{\mathrm{spont.dec.}}
   = -\frac{\gamma}{2}\rho_{ge}.
+}
 $$
+
+This physical argument can be made rigorous using the Lindblad master equation, which describes the evolution of the atomic density matrix when spontaneous emission into the electromagnetic field is taken into account.
+
+
+::: {.callout-note collapse="true" title="Deriving the relaxation terms from spontaneous emission"}
+
+We have argued that spontaneous emission destroys coherence at half
+the population decay rate. We can derive this result more rigorously
+by considering what happens to the density matrix during a short
+time interval $dt$.
+
+### 1. Two possible outcomes
+
+An excited atom spontaneously emits a photon with probability
+
+$$
+P_{\mathrm{emission}}=\gamma\,dt,
+$$
+
+where we assume $\gamma\,dt\ll1$.
+
+There are two possibilities:
+
+1. **No photon is emitted.** The excited-state amplitude is
+   reduced by the survival factor $\sqrt{1-\gamma\,dt}$,
+   while the ground-state amplitude remains unchanged.
+2. **A photon is emitted.** The atom transitions from
+   $|e\rangle$ to $|g\rangle$.
+
+We represent these two processes by the operators
+
+$$
+\begin{aligned}
+\hat K_0
+&=\sqrt{1-\gamma\,dt}\,|e\rangle\langle e|
+  +|g\rangle\langle g|,\\[4pt]
+\hat K_1
+&=\sqrt{\gamma\,dt}\,|g\rangle\langle e|.
+\end{aligned}
+$$
+
+These are called *Kraus operators*. They describe the
+two possible outcomes when the radiation field is not
+observed.
+
+To first order in $dt$,
+
+$$
+\hat K_0^\dagger\hat K_0+
+\hat K_1^\dagger\hat K_1=\mathbb 1,
+$$
+
+ensuring conservation of total probability.
+
+### 2. Evolution of the density matrix
+
+Since we do not distinguish the two outcomes, the atomic
+density matrix after the short time interval is
+
+$$
+\boxed{
+\hat\rho(t+dt)
+=
+\hat K_0\hat\rho(t)\hat K_0^\dagger
++
+\hat K_1\hat\rho(t)\hat K_1^\dagger.
+}
+$$
+
+The contributions are added as **density matrices**, not
+probability amplitudes, because the two outcomes correspond
+to distinguishable states of the radiation field.
+
+In the basis $(|e\rangle,|g\rangle)$,
+
+$$
+\hat\rho=
+\begin{pmatrix}
+\rho_{ee}&\rho_{eg}\\
+\rho_{ge}&\rho_{gg}
+\end{pmatrix},
+$$
+
+and
+
+$$
+\hat K_0=
+\begin{pmatrix}
+\sqrt{1-\gamma\,dt}&0\\
+0&1
+\end{pmatrix},
+\qquad
+\hat K_1=
+\begin{pmatrix}
+0&0\\
+\sqrt{\gamma\,dt}&0
+\end{pmatrix}.
+$$
+
+Evaluating the two matrix products gives
+
+$$
+\hat K_0\hat\rho\hat K_0^\dagger
+=
+\begin{pmatrix}
+(1-\gamma\,dt)\rho_{ee}
+&
+\sqrt{1-\gamma\,dt}\,\rho_{eg}\\
+\sqrt{1-\gamma\,dt}\,\rho_{ge}
+&
+\rho_{gg}
+\end{pmatrix}
+$$
+
+and
+
+$$
+\hat K_1\hat\rho\hat K_1^\dagger
+=
+\begin{pmatrix}
+0&0\\
+0&\gamma\,dt\,\rho_{ee}
+\end{pmatrix}.
+$$
+
+Notice that the photon-emission contribution increases the
+ground-state population but introduces **no coherence**.
+
+### 3. The continuous-time limit
+
+For a sufficiently short time interval,
+
+$$
+\sqrt{1-\gamma\,dt}
+\approx1-\frac{\gamma}{2}dt.
+$$
+
+Adding the two contributions and retaining only terms
+to first order in $dt$ gives
+
+$$
+\hat\rho(t+dt)=
+\hat\rho(t)+dt
+\begin{pmatrix}
+-\gamma\rho_{ee}&-\frac{\gamma}{2}\rho_{eg}\\
+-\frac{\gamma}{2}\rho_{ge}&+\gamma\rho_{ee}
+\end{pmatrix}.
+$$
+
+Therefore,
+
+$$
+\boxed{
+\left.\frac{\partial\hat\rho}{\partial t}
+\right|_{\mathrm{spont.dec.}}
+=
+\begin{pmatrix}
+-\gamma\rho_{ee}&-\frac{\gamma}{2}\rho_{eg}\\
+-\frac{\gamma}{2}\rho_{ge}&+\gamma\rho_{ee}
+\end{pmatrix}.
+}
+$$
+
+We have derived both relaxation rates:
+
+$$
+\boxed{
+\dot\rho_{ee}=-\gamma\rho_{ee},
+\qquad
+\dot\rho_{eg}=-\frac{\gamma}{2}\rho_{eg}.
+}
+$$
+
+The factor of $1/2$ follows directly from the
+**square-root relationship between survival probability
+and probability amplitude**.
+
+### 4. Connection to the Lindblad equation
+
+The same result can be expressed in a compact operator form.
+
+Introduce the lowering and raising operators
+
+$$
+\hat\sigma_-=|g\rangle\langle e|,
+\qquad
+\hat\sigma_+=|e\rangle\langle g|.
+$$
+
+Using
+
+$$
+\hat K_0
+\approx\mathbb 1-
+\frac{\gamma\,dt}{2}\hat\sigma_+\hat\sigma_-,
+\qquad
+\hat K_1=\sqrt{\gamma\,dt}\,\hat\sigma_-,
+$$
+
+the density-matrix evolution becomes
+
+$$
+\begin{aligned}
+\hat\rho(t+dt)-\hat\rho(t)
+=\gamma\,dt\bigg[
+&\hat\sigma_-\hat\rho\hat\sigma_+\\
+&-\frac12\hat\sigma_+\hat\sigma_-\hat\rho\\
+&-\frac12\hat\rho\hat\sigma_+\hat\sigma_-
+\bigg].
+\end{aligned}
+$$
+
+Dividing by $dt$ and taking $dt\to0$ gives
+
+$$
+\boxed{
+\left.\frac{\partial\hat\rho}{\partial t}
+\right|_{\mathrm{spont.dec.}}
+=
+\gamma\left(
+\hat\sigma_-\hat\rho\hat\sigma_+
+-\frac12\{\hat\sigma_+\hat\sigma_-,\hat\rho\}
+\right).
+}
+$$
+
+This is the **Lindblad dissipator** for spontaneous emission,
+where $\{A,B\}=AB+BA$ denotes the anticommutator.
+
+The Lindblad formalism provides a general framework for
+describing dissipative quantum evolution. Here, we have
+obtained its spontaneous-emission form directly from the
+two possible outcomes of a decay process.
+
+:::
+
 
 #### Modified Liouville–von Neumann equation
 
-Including these relaxation terms yields:
+Combining the coherent evolution with spontaneous-emission relaxation yields
 
 $$
+\boxed{
 \frac{\partial \hat\rho}{\partial t}
  = \frac{1}{i\hbar}[\hat H,\hat\rho]
  + \begin{pmatrix}
    -\gamma\rho_{ee} & -\tfrac{\gamma}{2}\rho_{eg} \\
    -\tfrac{\gamma}{2}\rho_{ge} & \gamma\rho_{ee}
    \end{pmatrix}.
+}
 $${#eq-sesd}
+
 
 ---
 
@@ -415,49 +669,84 @@ that organize the regimes of operation.
 
 ---
 
+
 ### 8.4.2.2 Saturation parameters
 
-Using the definitions of $\Omega_0$ and $\gamma$
+In many situations, it is useful to describe the interaction between an atom and a laser field using quantities that are both **experimentally accessible** and allow us to identify the regime in which the system operates.
+
+The competition between coherent laser driving and spontaneous decay is characterized by the Rabi frequency $\Omega_0$ and the decay rate $\gamma$:
 
 $$
-\Omega_0=\frac{d_{eg}E_0}{\hbar},\qquad
-\gamma=A_{eg}=\frac{d_{eg}^2\omega_0^3}{3\pi\varepsilon_0\hbar c^3},
+\Omega_0=\frac{d_{eg}E_0}{\hbar},
+\qquad
+\gamma=A_{eg}
+=\frac{|d_{eg}|^2\omega_0^3}{3\pi\varepsilon_0\hbar c^3}.
 $$
 
-one introduces:
+A natural dimensionless measure of the driving strength is therefore the ratio $|\Omega_0|^2/\gamma^2$. We conventionally define the characteristic intensity scale by requiring
 
 $$
-I_{sat}
-= \frac{\hbar\omega_0^3\,\gamma}{12\pi c^2}
-= \frac{\pi h c}{3\lambda^3 \tau},
+\frac{2|\Omega_0|^2}{\gamma^2}=1,
+\qquad\text{or equivalently}\qquad
+|\Omega_0|=\frac{\gamma}{\sqrt{2}}.
 $$
 
-$$
-S_0 = \frac{I}{I_{sat}}
-    = \frac{2|\Omega_0|^2}{\gamma^2},
-$$
+The factor of $2$ is a convention chosen so that this condition corresponds to half of the maximum steady-state excited-state population, as we will see below.
+
+To express this condition in terms of the experimentally controlled laser intensity, recall that
 
 $$
-S = \frac{2|\Omega_0|^2}{\gamma^2 + 4\delta^2}
-  = \frac{S_0}{1 + 4\delta^2/\gamma^2}.
+I=\frac12\varepsilon_0 c E_0^2,
+\qquad
+|\Omega_0|^2=\frac{|d_{eg}|^2E_0^2}{\hbar^2}.
+$$
+
+At the characteristic intensity, $I=I_{\mathrm{sat}}$, we therefore have
+
+$$
+I_{\mathrm{sat}}
+=\frac{\varepsilon_0 c\hbar^2\gamma^2}{4|d_{eg}|^2}.
+$$
+
+Substituting the expression for the spontaneous decay rate yields
+
+$$
+\boxed{
+I_{\mathrm{sat}}
+=\frac{\hbar\omega_0^3\gamma}{12\pi c^2}
+=\frac{\pi hc}{3\lambda^3\tau},
+}
+$$
+
+where $\tau=1/\gamma$ is the excited-state lifetime.
+
+The **saturation intensity** is thus a characteristic property of the atomic transition, determined by its wavelength and spontaneous decay rate. It provides a natural intensity scale against which the applied laser field can be compared.
+
+We introduce two dimensionless parameters:
+
+**Resonant saturation parameter**
+
+$$
+S_0=\frac{I}{I_{\mathrm{sat}}}
+=\frac{2|\Omega_0|^2}{\gamma^2}.
+$$
+
+**Saturation parameter including detuning**
+
+$$
+S=\frac{2|\Omega_0|^2}{\gamma^2+4\delta^2}
+=\frac{S_0}{1+4\delta^2/\gamma^2}.
 $${#eq-satpar}
 
 #### Physical meaning
 
-- **Saturation intensity $I_{sat}$:**  
-  A property of the transition. 
-  For $I<I_{sat}$ the atom cannot undergo many Rabi cycles before decaying. 
-  Typical values for alkali atoms are $1$–$10$ mW/cm².
+- **Saturation intensity $I_{\mathrm{sat}}$:** A characteristic intensity associated with the atomic transition, independent of the applied laser field. Typical alkali-metal cooling transitions have saturation intensities of order $1$–$10$ mW/cm².
 
-- **Resonant saturation parameter $S_0$:**  
-  Controlled experimentally via the laser intensity: 
-  $S_0=1$ corresponds to $I=I_{sat}$.
+- **Resonant saturation parameter $S_0$:** Measures the laser intensity relative to this characteristic intensity. For $S_0\ll1$, excitation is weak; around $S_0=1$, saturation effects become important; and for $S_0\gg1$, the transition is strongly driven.
 
-- **General saturation parameter $S$ (with detuning):**  
-  Reduces to $S_0$ at $\delta=0$. 
-  Significant Rabi oscillations require $S\gtrsim 1$.
+- **General saturation parameter $S$:** Accounts additionally for the detuning $\delta$. On resonance, $S=S_0$. Away from resonance, the same laser intensity produces less effective excitation, so $S<S_0$.
 
-These will appear naturally in the analytic steady-state solutions of the OBEs
+These parameters will appear naturally in the analytic steady-state solutions of the OBEs
 in the next section.
 
 

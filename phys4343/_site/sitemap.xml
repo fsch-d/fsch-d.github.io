@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://fsch-d.github.io/contents.html</loc>
-    <lastmod>2026-11-17T13:51:46.416Z</lastmod>
+    <lastmod>2026-12-13T00:17:39.605Z</lastmod>
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod3/orbitals.html</loc>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod8/obe.html</loc>
-    <lastmod>2026-11-17T18:34:27.794Z</lastmod>
+    <lastmod>2026-11-30T19:34:10.654Z</lastmod>
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod4/hfs.html</loc>
@@ -121,36 +121,40 @@
     <lastmod>2026-11-16T13:48:29.348Z</lastmod>
   </url>
   <url>
-    <loc>https://fsch-d.github.io/practice/index.html</loc>
-    <lastmod>2026-11-17T17:59:23.043Z</lastmod>
+    <loc>https://fsch-d.github.io/practice/laseratom.html</loc>
+    <lastmod>2026-12-13T00:04:33.650Z</lastmod>
   </url>
   <url>
-    <loc>https://fsch-d.github.io/practice/molecular.html</loc>
-    <lastmod>2026-11-17T18:03:15.072Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fsch-d.github.io/practice/multielectron.html</loc>
-    <lastmod>2026-11-17T18:02:38.436Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fsch-d.github.io/practice/quantum.html</loc>
-    <lastmod>2026-11-17T17:59:53.659Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fsch-d.github.io/FAQ/orthogonality.html</loc>
-    <lastmod>2026-01-08T21:00:03.905Z</lastmod>
-  </url>
-  <url>
-    <loc>https://fsch-d.github.io/practice/atomic.html</loc>
-    <lastmod>2026-11-17T18:01:10.381Z</lastmod>
+    <loc>https://fsch-d.github.io/practice/radiation.html</loc>
+    <lastmod>2026-11-17T18:02:11.213Z</lastmod>
   </url>
   <url>
     <loc>https://fsch-d.github.io/practice/shifts.html</loc>
     <lastmod>2026-11-17T18:01:36.812Z</lastmod>
   </url>
   <url>
-    <loc>https://fsch-d.github.io/practice/radiation.html</loc>
-    <lastmod>2026-11-17T18:02:11.213Z</lastmod>
+    <loc>https://fsch-d.github.io/practice/atomic.html</loc>
+    <lastmod>2026-11-17T18:01:10.381Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fsch-d.github.io/FAQ/orthogonality.html</loc>
+    <lastmod>2026-01-08T21:00:03.905Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fsch-d.github.io/practice/quantum.html</loc>
+    <lastmod>2026-11-17T17:59:53.659Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fsch-d.github.io/practice/multielectron.html</loc>
+    <lastmod>2026-11-17T18:02:38.436Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fsch-d.github.io/practice/molecular.html</loc>
+    <lastmod>2026-11-17T18:03:15.072Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fsch-d.github.io/practice/index.html</loc>
+    <lastmod>2026-11-17T17:59:23.043Z</lastmod>
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod1/natconst.html</loc>
@@ -178,7 +182,7 @@
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod8/cooling.html</loc>
-    <lastmod>2026-11-17T18:36:43.454Z</lastmod>
+    <lastmod>2026-12-12T23:50:32.023Z</lastmod>
   </url>
   <url>
     <loc>https://fsch-d.github.io/mod8/bloch.html</loc>

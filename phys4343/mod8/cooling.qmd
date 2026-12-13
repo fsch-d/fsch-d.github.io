@@ -481,7 +481,7 @@ Colder temperatures can be achieved through mechanisms requiring multilevel stru
 
 $$
 T_{\text{recoil}}
-= \frac{\hbar k^2}{2 m k_B}.
+= \frac{\hbar^2 k^2}{2 m k_B}.
 $$
 
 :::

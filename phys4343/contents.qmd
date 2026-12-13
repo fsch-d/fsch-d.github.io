@@ -29,7 +29,7 @@ This page provides an overview and links to all the sections of the website.
 * [2.9 Time-Dependent Perturbation Theory and Fermi's Golden Rule](mod2/tdperturb.qmd)
 * [2.10 The Variational Method](mod2/variational.qmd)
 * [2.11 Exchange Interaction: Fermions and Bosons](mod2/exchange.qmd)
-* [2.12 Relativistic Wave Equations — the Dirac Equation](mod4/relwaves.qmd)
+* [2.12 Relativistic Wave Equations — the Dirac Equation](mod2/relwaves.qmd)
 
 ---
 

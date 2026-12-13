@@ -824,6 +824,12 @@ window.Quarto = {
  <span class="menu-text">P6 Molecular Physics</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../practice/laseratom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">P7 Laser–Atom Interactions</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -936,26 +942,224 @@ window.Quarto = {
 \]</span></p>
 </section>
 <section id="relaxation-of-the-coherences" class="level4">
-<h4 class="anchored" data-anchor-id="relaxation-of-the-coherences">Relaxation of the coherences</h4>
-<p>The off-diagonal elements represent <strong>quantum coherence</strong> between the states, and coherence is lost when population decays. A more rigorous derivation requires quantized-field perturbation theory, but the well-established result is:</p>
+<h4 class="anchored">Relaxation of the coherences</h4>
+<p>The off-diagonal density-matrix elements describe <strong>quantum coherence</strong> between the excited and ground states. Spontaneous emission destroys this coherence, but at a different rate than the excited-state population.</p>
+<p>Recall that the excited-state population decays exponentially,</p>
 <p><span class="math display">\[
+\rho_{ee}(t)=\rho_{ee}(0)e^{-\gamma t}.
+\]</span></p>
+<p>The corresponding <strong>probability amplitude</strong> of the surviving excited-state component therefore decays as <span class="math inline">\(e^{-\gamma t/2}\)</span>.</p>
+<p>At the same time, spontaneous emission transfers population into the ground state. However, photons are emitted at random times, so the newly populated ground-state components do not have a well-defined phase relative to the original coherent superposition. They contribute to the ground-state population, but not to the original coherence.</p>
+<p>Consequently, the coherence decays at <strong>half the excited-state population decay rate</strong>:</p>
+<p><span class="math display">\[
+\boxed{
 \left(\frac{\partial \rho_{eg}}{\partial t}\right)_{\mathrm{spont.dec.}}
   = -\frac{\gamma}{2}\rho_{eg},
 \qquad
 \left(\frac{\partial \rho_{ge}}{\partial t}\right)_{\mathrm{spont.dec.}}
   = -\frac{\gamma}{2}\rho_{ge}.
+}
 \]</span></p>
+<p>This physical argument can be made rigorous using the Lindblad master equation, which describes the evolution of the atomic density matrix when spontaneous emission into the electromagnetic field is taken into account.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Deriving the relaxation terms from spontaneous emission">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Deriving the relaxation terms from spontaneous emission
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We have argued that spontaneous emission destroys coherence at half the population decay rate. We can derive this result more rigorously by considering what happens to the density matrix during a short time interval <span class="math inline">\(dt\)</span>.</p>
+<section id="two-possible-outcomes" class="level3">
+<h3 class="anchored" data-anchor-id="two-possible-outcomes">1. Two possible outcomes</h3>
+<p>An excited atom spontaneously emits a photon with probability</p>
+<p><span class="math display">\[
+P_{\mathrm{emission}}=\gamma\,dt,
+\]</span></p>
+<p>where we assume <span class="math inline">\(\gamma\,dt\ll1\)</span>.</p>
+<p>There are two possibilities:</p>
+<ol type="1">
+<li><strong>No photon is emitted.</strong> The excited-state amplitude is reduced by the survival factor <span class="math inline">\(\sqrt{1-\gamma\,dt}\)</span>, while the ground-state amplitude remains unchanged.</li>
+<li><strong>A photon is emitted.</strong> The atom transitions from <span class="math inline">\(|e\rangle\)</span> to <span class="math inline">\(|g\rangle\)</span>.</li>
+</ol>
+<p>We represent these two processes by the operators</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat K_0
+&amp;=\sqrt{1-\gamma\,dt}\,|e\rangle\langle e|
+  +|g\rangle\langle g|,\\[4pt]
+\hat K_1
+&amp;=\sqrt{\gamma\,dt}\,|g\rangle\langle e|.
+\end{aligned}
+\]</span></p>
+<p>These are called <em>Kraus operators</em>. They describe the two possible outcomes when the radiation field is not observed.</p>
+<p>To first order in <span class="math inline">\(dt\)</span>,</p>
+<p><span class="math display">\[
+\hat K_0^\dagger\hat K_0+
+\hat K_1^\dagger\hat K_1=\mathbb 1,
+\]</span></p>
+<p>ensuring conservation of total probability.</p>
+</section>
+<section id="evolution-of-the-density-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="evolution-of-the-density-matrix">2. Evolution of the density matrix</h3>
+<p>Since we do not distinguish the two outcomes, the atomic density matrix after the short time interval is</p>
+<p><span class="math display">\[
+\boxed{
+\hat\rho(t+dt)
+=
+\hat K_0\hat\rho(t)\hat K_0^\dagger
++
+\hat K_1\hat\rho(t)\hat K_1^\dagger.
+}
+\]</span></p>
+<p>The contributions are added as <strong>density matrices</strong>, not probability amplitudes, because the two outcomes correspond to distinguishable states of the radiation field.</p>
+<p>In the basis <span class="math inline">\((|e\rangle,|g\rangle)\)</span>,</p>
+<p><span class="math display">\[
+\hat\rho=
+\begin{pmatrix}
+\rho_{ee}&amp;\rho_{eg}\\
+\rho_{ge}&amp;\rho_{gg}
+\end{pmatrix},
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\hat K_0=
+\begin{pmatrix}
+\sqrt{1-\gamma\,dt}&amp;0\\
+0&amp;1
+\end{pmatrix},
+\qquad
+\hat K_1=
+\begin{pmatrix}
+0&amp;0\\
+\sqrt{\gamma\,dt}&amp;0
+\end{pmatrix}.
+\]</span></p>
+<p>Evaluating the two matrix products gives</p>
+<p><span class="math display">\[
+\hat K_0\hat\rho\hat K_0^\dagger
+=
+\begin{pmatrix}
+(1-\gamma\,dt)\rho_{ee}
+&amp;
+\sqrt{1-\gamma\,dt}\,\rho_{eg}\\
+\sqrt{1-\gamma\,dt}\,\rho_{ge}
+&amp;
+\rho_{gg}
+\end{pmatrix}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\hat K_1\hat\rho\hat K_1^\dagger
+=
+\begin{pmatrix}
+0&amp;0\\
+0&amp;\gamma\,dt\,\rho_{ee}
+\end{pmatrix}.
+\]</span></p>
+<p>Notice that the photon-emission contribution increases the ground-state population but introduces <strong>no coherence</strong>.</p>
+</section>
+<section id="the-continuous-time-limit" class="level3">
+<h3 class="anchored" data-anchor-id="the-continuous-time-limit">3. The continuous-time limit</h3>
+<p>For a sufficiently short time interval,</p>
+<p><span class="math display">\[
+\sqrt{1-\gamma\,dt}
+\approx1-\frac{\gamma}{2}dt.
+\]</span></p>
+<p>Adding the two contributions and retaining only terms to first order in <span class="math inline">\(dt\)</span> gives</p>
+<p><span class="math display">\[
+\hat\rho(t+dt)=
+\hat\rho(t)+dt
+\begin{pmatrix}
+-\gamma\rho_{ee}&amp;-\frac{\gamma}{2}\rho_{eg}\\
+-\frac{\gamma}{2}\rho_{ge}&amp;+\gamma\rho_{ee}
+\end{pmatrix}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{
+\left.\frac{\partial\hat\rho}{\partial t}
+\right|_{\mathrm{spont.dec.}}
+=
+\begin{pmatrix}
+-\gamma\rho_{ee}&amp;-\frac{\gamma}{2}\rho_{eg}\\
+-\frac{\gamma}{2}\rho_{ge}&amp;+\gamma\rho_{ee}
+\end{pmatrix}.
+}
+\]</span></p>
+<p>We have derived both relaxation rates:</p>
+<p><span class="math display">\[
+\boxed{
+\dot\rho_{ee}=-\gamma\rho_{ee},
+\qquad
+\dot\rho_{eg}=-\frac{\gamma}{2}\rho_{eg}.
+}
+\]</span></p>
+<p>The factor of <span class="math inline">\(1/2\)</span> follows directly from the <strong>square-root relationship between survival probability and probability amplitude</strong>.</p>
+</section>
+<section id="connection-to-the-lindblad-equation" class="level3">
+<h3 class="anchored" data-anchor-id="connection-to-the-lindblad-equation">4. Connection to the Lindblad equation</h3>
+<p>The same result can be expressed in a compact operator form.</p>
+<p>Introduce the lowering and raising operators</p>
+<p><span class="math display">\[
+\hat\sigma_-=|g\rangle\langle e|,
+\qquad
+\hat\sigma_+=|e\rangle\langle g|.
+\]</span></p>
+<p>Using</p>
+<p><span class="math display">\[
+\hat K_0
+\approx\mathbb 1-
+\frac{\gamma\,dt}{2}\hat\sigma_+\hat\sigma_-,
+\qquad
+\hat K_1=\sqrt{\gamma\,dt}\,\hat\sigma_-,
+\]</span></p>
+<p>the density-matrix evolution becomes</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat\rho(t+dt)-\hat\rho(t)
+=\gamma\,dt\bigg[
+&amp;\hat\sigma_-\hat\rho\hat\sigma_+\\
+&amp;-\frac12\hat\sigma_+\hat\sigma_-\hat\rho\\
+&amp;-\frac12\hat\rho\hat\sigma_+\hat\sigma_-
+\bigg].
+\end{aligned}
+\]</span></p>
+<p>Dividing by <span class="math inline">\(dt\)</span> and taking <span class="math inline">\(dt\to0\)</span> gives</p>
+<p><span class="math display">\[
+\boxed{
+\left.\frac{\partial\hat\rho}{\partial t}
+\right|_{\mathrm{spont.dec.}}
+=
+\gamma\left(
+\hat\sigma_-\hat\rho\hat\sigma_+
+-\frac12\{\hat\sigma_+\hat\sigma_-,\hat\rho\}
+\right).
+}
+\]</span></p>
+<p>This is the <strong>Lindblad dissipator</strong> for spontaneous emission, where <span class="math inline">\(\{A,B\}=AB+BA\)</span> denotes the anticommutator.</p>
+<p>The Lindblad formalism provides a general framework for describing dissipative quantum evolution. Here, we have obtained its spontaneous-emission form directly from the two possible outcomes of a decay process.</p>
+</section>
+</div>
+</div>
+</div>
 </section>
 <section id="modified-liouvillevon-neumann-equation" class="level4">
 <h4 class="anchored" data-anchor-id="modified-liouvillevon-neumann-equation">Modified Liouville–von Neumann equation</h4>
-<p>Including these relaxation terms yields:</p>
+<p>Combining the coherent evolution with spontaneous-emission relaxation yields</p>
 <p><span id="eq-sesd"><span class="math display">\[
+\boxed{
 \frac{\partial \hat\rho}{\partial t}
 = \frac{1}{i\hbar}[\hat H,\hat\rho]
 + \begin{pmatrix}
    -\gamma\rho_{ee} &amp; -\tfrac{\gamma}{2}\rho_{eg} \\
    -\tfrac{\gamma}{2}\rho_{ge} &amp; \gamma\rho_{ee}
    \end{pmatrix}.
+}
 \tag{1}\]</span></span></p>
 <hr>
 </section>
@@ -1202,7 +1406,7 @@ w = \rho_{ee}-\rho_{gg}
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
-<div id="fig-damprabi" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Calculated excited-state population vs. time from numerical integration of the OBEs. The laser is resonant (δ=0). Curves show γ = Ω₀/10 (solid), Ω₀/4 (dashed), and γ = Ω₀ (dotted).">
+<div id="fig-damprabi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Calculated excited-state population vs. time from numerical integration of the OBEs. The laser is resonant (δ=0). Curves show γ = Ω₀/10 (solid), Ω₀/4 (dashed), and γ = Ω₀ (dotted)." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-damprabi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="obe_files/figure-html/fig-damprabi-output-1.png" class="lightbox" data-gallery="page-gallery" title="Figure&nbsp;1: Calculated excited-state population vs.&nbsp;time from numerical integration of the OBEs. The laser is resonant (\delta =0). Curves show \gamma=\Omega_0 /10 (solid), \Omega_0 /4 (dashed), and \gamma =\Omega_0 (dotted)."><img src="obe_files/figure-html/fig-damprabi-output-1.png" class="quarto-figure quarto-figure-center figure-img" alt="Calculated excited-state population vs. time from numerical integration of the OBEs. The laser is resonant (δ=0). Curves show γ = Ω₀/10 (solid), Ω₀/4 (dashed), and γ = Ω₀ (dotted)." width="693" height="453"></a>
@@ -1230,36 +1434,61 @@ The system approaches a <strong>steady state</strong> with no further population
 </section>
 <section id="saturation-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="saturation-parameters">8.4.2.2 Saturation parameters</h3>
-<p>Using the definitions of <span class="math inline">\(\Omega_0\)</span> and <span class="math inline">\(\gamma\)</span></p>
+<p>In many situations, it is useful to describe the interaction between an atom and a laser field using quantities that are both <strong>experimentally accessible</strong> and allow us to identify the regime in which the system operates.</p>
+<p>The competition between coherent laser driving and spontaneous decay is characterized by the Rabi frequency <span class="math inline">\(\Omega_0\)</span> and the decay rate <span class="math inline">\(\gamma\)</span>:</p>
 <p><span class="math display">\[
-\Omega_0=\frac{d_{eg}E_0}{\hbar},\qquad
-\gamma=A_{eg}=\frac{d_{eg}^2\omega_0^3}{3\pi\varepsilon_0\hbar c^3},
+\Omega_0=\frac{d_{eg}E_0}{\hbar},
+\qquad
+\gamma=A_{eg}
+=\frac{|d_{eg}|^2\omega_0^3}{3\pi\varepsilon_0\hbar c^3}.
 \]</span></p>
-<p>one introduces:</p>
+<p>A natural dimensionless measure of the driving strength is therefore the ratio <span class="math inline">\(|\Omega_0|^2/\gamma^2\)</span>. We conventionally define the characteristic intensity scale by requiring</p>
 <p><span class="math display">\[
-I_{sat}
-= \frac{\hbar\omega_0^3\,\gamma}{12\pi c^2}
-= \frac{\pi h c}{3\lambda^3 \tau},
+\frac{2|\Omega_0|^2}{\gamma^2}=1,
+\qquad\text{or equivalently}\qquad
+|\Omega_0|=\frac{\gamma}{\sqrt{2}}.
 \]</span></p>
+<p>The factor of <span class="math inline">\(2\)</span> is a convention chosen so that this condition corresponds to half of the maximum steady-state excited-state population, as we will see below.</p>
+<p>To express this condition in terms of the experimentally controlled laser intensity, recall that</p>
 <p><span class="math display">\[
-S_0 = \frac{I}{I_{sat}}
-    = \frac{2|\Omega_0|^2}{\gamma^2},
+I=\frac12\varepsilon_0 c E_0^2,
+\qquad
+|\Omega_0|^2=\frac{|d_{eg}|^2E_0^2}{\hbar^2}.
 \]</span></p>
+<p>At the characteristic intensity, <span class="math inline">\(I=I_{\mathrm{sat}}\)</span>, we therefore have</p>
+<p><span class="math display">\[
+I_{\mathrm{sat}}
+=\frac{\varepsilon_0 c\hbar^2\gamma^2}{4|d_{eg}|^2}.
+\]</span></p>
+<p>Substituting the expression for the spontaneous decay rate yields</p>
+<p><span class="math display">\[
+\boxed{
+I_{\mathrm{sat}}
+=\frac{\hbar\omega_0^3\gamma}{12\pi c^2}
+=\frac{\pi hc}{3\lambda^3\tau},
+}
+\]</span></p>
+<p>where <span class="math inline">\(\tau=1/\gamma\)</span> is the excited-state lifetime.</p>
+<p>The <strong>saturation intensity</strong> is thus a characteristic property of the atomic transition, determined by its wavelength and spontaneous decay rate. It provides a natural intensity scale against which the applied laser field can be compared.</p>
+<p>We introduce two dimensionless parameters:</p>
+<p><strong>Resonant saturation parameter</strong></p>
+<p><span class="math display">\[
+S_0=\frac{I}{I_{\mathrm{sat}}}
+=\frac{2|\Omega_0|^2}{\gamma^2}.
+\]</span></p>
+<p><strong>Saturation parameter including detuning</strong></p>
 <p><span id="eq-satpar"><span class="math display">\[
-S = \frac{2|\Omega_0|^2}{\gamma^2 + 4\delta^2}
-  = \frac{S_0}{1 + 4\delta^2/\gamma^2}.
+S=\frac{2|\Omega_0|^2}{\gamma^2+4\delta^2}
+=\frac{S_0}{1+4\delta^2/\gamma^2}.
 \tag{11}\]</span></span></p>
 <section id="physical-meaning" class="level4">
 <h4 class="anchored" data-anchor-id="physical-meaning">Physical meaning</h4>
 <ul>
-<li><p><strong>Saturation intensity <span class="math inline">\(I_{sat}\)</span>:</strong><br>
-A property of the transition. For <span class="math inline">\(I&lt;I_{sat}\)</span> the atom cannot undergo many Rabi cycles before decaying. Typical values for alkali atoms are <span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span> mW/cm².</p></li>
-<li><p><strong>Resonant saturation parameter <span class="math inline">\(S_0\)</span>:</strong><br>
-Controlled experimentally via the laser intensity: <span class="math inline">\(S_0=1\)</span> corresponds to <span class="math inline">\(I=I_{sat}\)</span>.</p></li>
-<li><p><strong>General saturation parameter <span class="math inline">\(S\)</span> (with detuning):</strong><br>
-Reduces to <span class="math inline">\(S_0\)</span> at <span class="math inline">\(\delta=0\)</span>. Significant Rabi oscillations require <span class="math inline">\(S\gtrsim 1\)</span>.</p></li>
+<li><p><strong>Saturation intensity <span class="math inline">\(I_{\mathrm{sat}}\)</span>:</strong> A characteristic intensity associated with the atomic transition, independent of the applied laser field. Typical alkali-metal cooling transitions have saturation intensities of order <span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span> mW/cm².</p></li>
+<li><p><strong>Resonant saturation parameter <span class="math inline">\(S_0\)</span>:</strong> Measures the laser intensity relative to this characteristic intensity. For <span class="math inline">\(S_0\ll1\)</span>, excitation is weak; around <span class="math inline">\(S_0=1\)</span>, saturation effects become important; and for <span class="math inline">\(S_0\gg1\)</span>, the transition is strongly driven.</p></li>
+<li><p><strong>General saturation parameter <span class="math inline">\(S\)</span>:</strong> Accounts additionally for the detuning <span class="math inline">\(\delta\)</span>. On resonance, <span class="math inline">\(S=S_0\)</span>. Away from resonance, the same laser intensity produces less effective excitation, so <span class="math inline">\(S&lt;S_0\)</span>.</p></li>
 </ul>
-<p>These will appear naturally in the analytic steady-state solutions of the OBEs in the next section.</p>
+<p>These parameters will appear naturally in the analytic steady-state solutions of the OBEs in the next section.</p>
 <hr>
 </section>
 </section>
@@ -1293,7 +1522,7 @@ S \equiv \frac{2|\Omega_0|^2}{\gamma^2 + 4\delta^2}
 <p>These expressions describe the long-time limit of a driven two-level system including spontaneous emission.</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled" title="Derivation">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1302,7 +1531,7 @@ S \equiv \frac{2|\Omega_0|^2}{\gamma^2 + 4\delta^2}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The expression for the steady-state coherence follows directly by solving Eq. <a href="#eq-becoh" class="quarto-xref">Equation&nbsp;9</a> for <span class="math inline">\(\rho_{eg}\)</span> under the condition <span class="math inline">\(\partial_t\rho_{eg}=0\)</span>:</p>
 <p><span class="math display">\[
@@ -1527,7 +1756,7 @@ while keeping the <strong>laser intensity fixed</strong>. Thus <strong><span cla
 <span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
-<div id="fig-intensitybr" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Plot of normalized scattering rate versus laser detuning showing that increasing laser intensity broadens the Lorentzian resonance, while the maximum scattering rate saturates at gamma over two.">
+<div id="fig-intensitybr" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Plot of normalized scattering rate versus laser detuning showing that increasing laser intensity broadens the Lorentzian resonance, while the maximum scattering rate saturates at gamma over two." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-intensitybr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="obe_files/figure-html/fig-intensitybr-output-1.png" class="lightbox" data-gallery="page-gallery" title="Figure&nbsp;3: Scattering rate \Gamma/\gamma as a function of normalized detuning \delta/\gamma for several fixed values of the on-resonance saturation parameter S_0."><img src="obe_files/figure-html/fig-intensitybr-output-1.png" class="quarto-figure quarto-figure-center figure-img" alt="Plot of normalized scattering rate versus laser detuning showing that increasing laser intensity broadens the Lorentzian resonance, while the maximum scattering rate saturates at gamma over two." width="699" height="459"></a>

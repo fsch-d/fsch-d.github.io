@@ -160,6 +160,8 @@ website:
           href: practice/multielectron.qmd
         - text: "P6 Molecular Physics"
           href: practice/molecular.qmd
+        - text: "P7 Laser–Atom Interactions"
+          href: practice/laseratom.qmd
 
 lightbox:
   match: auto

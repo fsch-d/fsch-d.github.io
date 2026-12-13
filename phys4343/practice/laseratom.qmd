@@ -1,0 +1,1600 @@
+---
+title: "P7 Laser–Atom Interactions"
+description: "Practice problems on two-level systems, optical dipole traps, density matrices, Bloch sphere dynamics, Ramsey spectroscopy, and Zeeman slowing."
+---
+
+## Two-Level Systems and Atom–Light Interaction
+
+### P7.1. Operators for a Two-Level System
+
+Consider a two-level system with ground state $\lvert g\rangle$ and excited state $\lvert e\rangle$. In the basis $(\lvert e\rangle,\lvert g\rangle)$, define
+
+$$
+\hat{\sigma}_x =
+\lvert e\rangle\langle g\rvert +
+\lvert g\rangle\langle e\rvert =
+\begin{pmatrix}
+0 & 1\\
+1 & 0
+\end{pmatrix},
+$$
+
+$$
+\hat{\sigma}_y =
+i\lvert g\rangle\langle e\rvert -
+i\lvert e\rangle\langle g\rvert =
+\begin{pmatrix}
+0 & -i\\
+i & 0
+\end{pmatrix},
+$$
+
+and
+
+$$
+\hat{\sigma}_z =
+\lvert e\rangle\langle e\rvert -
+\lvert g\rangle\langle g\rvert =
+\begin{pmatrix}
+1 & 0\\
+0 & -1
+\end{pmatrix}.
+$$
+
+The raising and lowering operators are
+
+$$
+\hat{\sigma}_+ =
+\lvert e\rangle\langle g\rvert =
+\begin{pmatrix}
+0 & 1\\
+0 & 0
+\end{pmatrix},
+\qquad
+\hat{\sigma}_- =
+\lvert g\rangle\langle e\rvert =
+\begin{pmatrix}
+0 & 0\\
+1 & 0
+\end{pmatrix}.
+$$
+
+**Tasks**
+
+a. Apply $\hat{\sigma}_+$ and $\hat{\sigma}_-$ to both basis states $\lvert g\rangle$ and $\lvert e\rangle$. Explain briefly why these operators are called the *raising* and *lowering* operators.
+
+b. Show that
+
+   $$
+   \hat{\sigma}_+ =
+   \frac{1}{2}\left(\hat{\sigma}_x+i\hat{\sigma}_y\right),
+   \qquad
+   \hat{\sigma}_- =
+   \frac{1}{2}\left(\hat{\sigma}_x-i\hat{\sigma}_y\right).
+   $$
+
+c. Verify explicitly that
+
+   $$
+   [\hat{\sigma}_x,\hat{\sigma}_y]=2i\hat{\sigma}_z.
+   $$
+
+   Using cyclic permutations of $x$, $y$, and $z$, write the corresponding general relation for $[\hat{\sigma}_i,\hat{\sigma}_j]$.
+
+d. Show that the raising and lowering operators satisfy
+
+   $$
+   [\hat{\sigma}_+,\hat{\sigma}_-]=\hat{\sigma}_z,
+   $$
+
+   and
+
+   $$
+   [\hat{\sigma}_+,\hat{\sigma}_z]=-2\hat{\sigma}_+,
+   \qquad
+   [\hat{\sigma}_-,\hat{\sigma}_z]=2\hat{\sigma}_-.
+   $$
+
+e. Verify the anticommutator relation
+
+   $$
+   \{\hat{\sigma}_+,\hat{\sigma}_-\}=\mathbb{1},
+   $$
+
+   and show that
+
+   $$
+   \{\hat{\sigma}_+,\hat{\sigma}_z\}=
+   \{\hat{\sigma}_-,\hat{\sigma}_z\}=0.
+   $$
+
+f. Finally, show that
+
+   $$
+   \hat{\sigma}_+^2=\hat{\sigma}_-^2=0.
+   $$
+
+   Explain physically why applying the raising operator twice, or the lowering operator twice, gives zero for a two-level system.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Use the orthonormality of the basis states,
+
+$$
+\langle e|e\rangle=\langle g|g\rangle=1,
+\qquad
+\langle e|g\rangle=\langle g|e\rangle=0.
+$$
+
+You can perform the calculations either using the bra-ket representations or by explicit matrix multiplication.
+
+Recall the definitions of the commutator and anticommutator:
+
+$$
+[\hat A,\hat B]=\hat A\hat B-\hat B\hat A,
+$$
+
+$$
+\{\hat A,\hat B\}=\hat A\hat B+\hat B\hat A.
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Worked Solution
+
+**(a) Action on the basis states**
+
+Using the definitions of the raising and lowering operators, we obtain
+
+$$
+\begin{aligned}
+\hat{\sigma}_+\lvert g\rangle &= \lvert e\rangle,\\
+\hat{\sigma}_+\lvert e\rangle &= 0,\\
+\hat{\sigma}_-\lvert e\rangle &= \lvert g\rangle,\\
+\hat{\sigma}_-\lvert g\rangle &= 0.
+\end{aligned}
+$$
+
+The raising operator transfers the system from the ground state to the excited state, whereas the lowering operator transfers the system from the excited state to the ground state.
+
+**(b) Relation to the Pauli operators**
+
+From the matrix representations,
+
+$$
+\begin{aligned}
+\frac{1}{2}
+\left(\hat{\sigma}_x+i\hat{\sigma}_y\right)
+&=
+\frac{1}{2}
+\left[
+\begin{pmatrix}
+0&1\\
+1&0
+\end{pmatrix}
++
+\begin{pmatrix}
+0&1\\
+-1&0
+\end{pmatrix}
+\right]\\
+&=
+\begin{pmatrix}
+0&1\\
+0&0
+\end{pmatrix}
+=\hat{\sigma}_+.
+\end{aligned}
+$$
+
+Similarly,
+
+$$
+\frac{1}{2}
+\left(\hat{\sigma}_x-i\hat{\sigma}_y\right)
+=
+\begin{pmatrix}
+0&0\\
+1&0
+\end{pmatrix}
+=\hat{\sigma}_-.
+$$
+
+**(c) Commutation relations of the Pauli operators**
+
+Explicit matrix multiplication gives
+
+$$
+\hat{\sigma}_x\hat{\sigma}_y
+=
+\begin{pmatrix}
+i&0\\
+0&-i
+\end{pmatrix}
+=i\hat{\sigma}_z,
+$$
+
+whereas
+
+$$
+\hat{\sigma}_y\hat{\sigma}_x
+=-i\hat{\sigma}_z.
+$$
+
+Consequently,
+
+$$
+[\hat{\sigma}_x,\hat{\sigma}_y]
+=2i\hat{\sigma}_z.
+$$
+
+The corresponding general relation is
+
+$$
+\boxed{
+[\hat{\sigma}_i,\hat{\sigma}_j]
+=2i\sum_k\varepsilon_{ijk}\hat{\sigma}_k
+}
+$$
+
+where $\varepsilon_{ijk}$ is the Levi-Civita symbol.
+
+**(d) Commutation relations of the raising and lowering operators**
+
+We first calculate the products
+
+$$
+\hat{\sigma}_+\hat{\sigma}_-
+=
+\lvert e\rangle\langle e\rvert
+=
+\begin{pmatrix}
+1&0\\
+0&0
+\end{pmatrix},
+$$
+
+and
+
+$$
+\hat{\sigma}_-\hat{\sigma}_+
+=
+\lvert g\rangle\langle g\rvert
+=
+\begin{pmatrix}
+0&0\\
+0&1
+\end{pmatrix}.
+$$
+
+Their difference is
+
+$$
+[\hat{\sigma}_+,\hat{\sigma}_-]
+=
+\lvert e\rangle\langle e\rvert
+-
+\lvert g\rangle\langle g\rvert
+=\hat{\sigma}_z.
+$$
+
+Furthermore,
+
+$$
+\begin{aligned}
+\hat{\sigma}_+\hat{\sigma}_z&=-\hat{\sigma}_+,\\
+\hat{\sigma}_z\hat{\sigma}_+&=\hat{\sigma}_+,\\
+\hat{\sigma}_-\hat{\sigma}_z&=\hat{\sigma}_-,\\
+\hat{\sigma}_z\hat{\sigma}_-&=-\hat{\sigma}_-.
+\end{aligned}
+$$
+
+Therefore,
+
+$$
+[\hat{\sigma}_+,\hat{\sigma}_z]
+=-2\hat{\sigma}_+,
+$$
+
+and
+
+$$
+[\hat{\sigma}_-,\hat{\sigma}_z]
+=2\hat{\sigma}_-.
+$$
+
+**(e) Anticommutation relations**
+
+Adding the products calculated in part (d), we obtain
+
+$$
+\begin{aligned}
+\{\hat{\sigma}_+,\hat{\sigma}_-\}
+&=\lvert e\rangle\langle e\rvert
++\lvert g\rangle\langle g\rvert\\
+&=\mathbb{1}.
+\end{aligned}
+$$
+
+Similarly,
+
+$$
+\{\hat{\sigma}_+,\hat{\sigma}_z\}
+=-\hat{\sigma}_++\hat{\sigma}_+=0,
+$$
+
+and
+
+$$
+\{\hat{\sigma}_-,\hat{\sigma}_z\}
+=\hat{\sigma}_--\hat{\sigma}_-=0.
+$$
+
+**(f) Repeated application**
+
+Using the bra-ket representation,
+
+$$
+\hat{\sigma}_+^2
+=
+\lvert e\rangle
+\underbrace{\langle g|e\rangle}_{0}
+\langle g\rvert
+=0.
+$$
+
+Analogously,
+
+$$
+\hat{\sigma}_-^2
+=
+\lvert g\rangle
+\underbrace{\langle e|g\rangle}_{0}
+\langle e\rvert
+=0.
+$$
+
+Once the system has reached the excited state, it cannot be raised further within the two-level system. Similarly, once it has reached the ground state, it cannot be lowered further.
+:::
+
+
+### P7.2. Optical Dipole Trap
+
+A two-level atom interacts with an oscillating electric field. Under the rotating-wave approximation and in a frame rotating with the laser frequency $\omega_L$, the system is described by the Hamiltonian
+
+$$
+\hat H=\frac{\hbar}{2}
+\begin{pmatrix}
+-\delta&-\Omega_0\\
+-\Omega_0&\delta
+\end{pmatrix},
+$$
+
+where the detuning is $\delta=\omega_L-\omega_0$, and
+
+$$
+\Omega_0=\frac{d_{eg}E_0}{\hbar}
+$$
+
+is the on-resonance Rabi frequency.
+
+**Tasks**
+
+a. Determine the two eigenenergies $E_+$ and $E_-$ of the Hamiltonian.
+
+b. Determine the light-induced energy shifts
+
+   $$
+   \Delta E_\pm=
+   E_\pm(\Omega_0\neq 0)-E_\pm(\Omega_0=0).
+   $$
+
+c. In the far-detuned limit, $|\delta|\gg\Omega_0$, expand the eigenenergies to second order in $\Omega_0/\delta$. Show that the light shift scales as $\Omega_0^2/\delta$.
+
+d. The laser intensity and spontaneous decay rate are related to the electric-field amplitude and dipole matrix element through
+
+   $$
+   I=\frac{1}{2}c\varepsilon_0 E_0^2,
+   \qquad
+   \gamma=
+   \frac{d_{eg}^2\omega_0^3}
+   {3\pi\varepsilon_0\hbar c^3}.
+   $$
+
+   Use these relations to express the far-detuned light shift in terms of $I$, $\gamma$, $\omega_0$, and $\delta$.
+
+e. How does the magnitude of the dipole potential change if the laser intensity is doubled? How does it change if the magnitude of the detuning is doubled?
+
+f. The sign of the light shift depends on the sign of the detuning. Explain qualitatively the difference between *red detuning*, $\delta<0$, and *blue detuning*, $\delta>0$. For which case are ground-state atoms attracted toward regions of high laser intensity?
+
+g. An atom cloud is trapped near the focus of the laser. If the trap depth is $U_0$, estimate the largest thermal energy that can remain confined by relating the trap depth to $k_BT_{\max}$.
+
+   Use your expression for the light shift to obtain $T_{\max}$ in terms of the laser and atomic parameters.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Determine the eigenenergies from the characteristic equation
+
+$$
+\det(\hat H-E\mathbb{1})=0.
+$$
+
+For the far-detuned limit, use the expansion
+
+$$
+\sqrt{1+x}\approx 1+\frac{x}{2},
+\qquad |x|\ll 1.
+$$
+
+When identifying the ground-state light shift, consider which eigenenergy approaches the unperturbed ground-state energy as $\Omega_0\rightarrow 0$. This depends on the sign of the detuning.
+:::
+
+::: {.callout-note collapse="true"}
+## Worked Solution
+
+**(a) Eigenenergies**
+
+The characteristic equation is
+
+$$
+\det
+\begin{pmatrix}
+-\hbar\delta/2-E&-\hbar\Omega_0/2\\
+-\hbar\Omega_0/2&\hbar\delta/2-E
+\end{pmatrix}
+=0.
+$$
+
+Evaluating the determinant gives
+
+$$
+E^2-\frac{\hbar^2}{4}
+\left(\delta^2+\Omega_0^2\right)=0.
+$$
+
+The two eigenenergies are therefore
+
+$$
+\boxed{
+E_\pm=\pm\frac{\hbar}{2}
+\sqrt{\delta^2+\Omega_0^2}
+}.
+$$
+
+**(b) Light-induced energy shifts**
+
+In the absence of the laser field,
+
+$$
+E_\pm(\Omega_0=0)=
+\pm\frac{\hbar}{2}|\delta|.
+$$
+
+The light-induced shifts are thus
+
+$$
+\boxed{
+\Delta E_\pm=
+\pm\frac{\hbar}{2}
+\left(\sqrt{\delta^2+\Omega_0^2}-|\delta|\right)
+}.
+$$
+
+The laser interaction increases the separation between the two energy eigenvalues.
+
+**(c) Far-detuned limit**
+
+For $|\delta|\gg\Omega_0$, we can write
+
+$$
+\begin{aligned}
+\sqrt{\delta^2+\Omega_0^2}
+&=|\delta|
+\sqrt{1+\frac{\Omega_0^2}{\delta^2}}\\
+&\approx
+|\delta|\left(1+\frac{\Omega_0^2}{2\delta^2}\right).
+\end{aligned}
+$$
+
+The eigenenergies become
+
+$$
+E_\pm\approx
+\pm\frac{\hbar|\delta|}{2}
+\pm\frac{\hbar\Omega_0^2}{4|\delta|}.
+$$
+
+Hence,
+
+$$
+\Delta E_\pm\approx
+\pm\frac{\hbar\Omega_0^2}{4|\delta|}.
+$$
+
+The unperturbed ground- and excited-state energies are
+
+$$
+E_g^{(0)}=\frac{\hbar\delta}{2},
+\qquad
+E_e^{(0)}=-\frac{\hbar\delta}{2}.
+$$
+
+Identifying the eigenstates that approach the corresponding unperturbed states as $\Omega_0\rightarrow 0$, we obtain
+
+$$
+\boxed{
+\Delta E_g\approx\frac{\hbar\Omega_0^2}{4\delta},
+\qquad
+\Delta E_e\approx-\frac{\hbar\Omega_0^2}{4\delta}
+}.
+$$
+
+**(d) Light shift in terms of laser intensity**
+
+Using the definition of the Rabi frequency,
+
+$$
+\Omega_0^2=\frac{d_{eg}^2E_0^2}{\hbar^2}.
+$$
+
+The electric-field amplitude and dipole matrix element satisfy
+
+$$
+E_0^2=\frac{2I}{c\varepsilon_0},
+$$
+
+and
+
+$$
+d_{eg}^2=
+\frac{3\pi\varepsilon_0\hbar c^3\gamma}
+{\omega_0^3}.
+$$
+
+Substituting these expressions gives
+
+$$
+\Omega_0^2=
+\frac{6\pi c^2\gamma I}{\hbar\omega_0^3}.
+$$
+
+The ground-state light shift, which represents the optical dipole potential for a ground-state atom, is therefore
+
+$$
+\boxed{
+U_{\mathrm{dip}}=
+\Delta E_g=
+\frac{3\pi c^2}{2\omega_0^3}
+\frac{\gamma}{\delta}I
+}.
+$$
+
+The excited-state light shift has the opposite sign.
+
+**(e) Dependence on intensity and detuning**
+
+The magnitude of the dipole potential scales as
+
+$$
+|U_{\mathrm{dip}}|\propto\frac{I}{|\delta|}.
+$$
+
+Doubling the laser intensity doubles the magnitude of the potential. Doubling the magnitude of the detuning reduces the magnitude of the potential by a factor of two.
+
+**(f) Red and blue detuning**
+
+For red detuning, $\delta<0$, the ground-state light shift is negative. Regions of high laser intensity correspond to regions of low potential energy. Ground-state atoms are therefore attracted toward intensity maxima.
+
+For blue detuning, $\delta>0$, the ground-state light shift is positive. Ground-state atoms are repelled from intensity maxima and attracted toward intensity minima.
+
+A focused red-detuned laser beam can thus form an optical dipole trap.
+
+**(g) Maximum temperature**
+
+For a red-detuned laser beam with peak intensity $I_0$ and negligible intensity far from the focus, the trap depth is
+
+$$
+U_0=
+|U_{\mathrm{dip}}(I_0)|
+=
+\frac{3\pi c^2}{2\omega_0^3}
+\frac{\gamma}{|\delta|}I_0.
+$$
+
+Equating the characteristic thermal energy to the trap depth,
+
+$$
+k_BT_{\max}\sim U_0,
+$$
+
+we obtain the temperature estimate
+
+$$
+\boxed{
+T_{\max}\sim
+\frac{3\pi c^2}{2k_B\omega_0^3}
+\frac{\gamma}{|\delta|}I_0
+}.
+$$
+
+This is a characteristic temperature scale rather than a sharp temperature limit. Efficient trapping generally requires thermal energies well below the trap depth.
+:::
+
+
+## Density Matrices and Bloch Sphere Dynamics
+
+### P7.3. State Representations of a Two-Level System
+
+A coherent two-level system can be described equivalently by a state vector (ket), a density matrix, or a Bloch vector.
+
+In the basis $(|e\rangle,|g\rangle)$, a general normalized pure state can be written as
+
+$$
+|\psi\rangle=c_e|e\rangle+c_g|g\rangle
+=
+\begin{pmatrix}
+c_e\\
+c_g
+\end{pmatrix},
+$$
+
+where $|c_e|^2+|c_g|^2=1$.
+
+The corresponding density matrix is
+
+$$
+\hat{\rho}=|\psi\rangle\langle\psi|,
+$$
+
+and its relation to the Bloch vector $\vec b=(b_x,b_y,b_z)$ is given by
+
+$$
+\hat{\rho}=
+\frac{1}{2}
+\left(
+\mathbb{1}
++b_x\hat{\sigma}_x
++b_y\hat{\sigma}_y
++b_z\hat{\sigma}_z
+\right).
+$$
+
+**Tasks**
+
+For each of the following states, determine the two other representations, such that you have the ket vector, the density matrix, and the Bloch vector for every state.
+
+a. The ground state, $|\psi\rangle=|g\rangle$.
+
+b. The excited state, $|\psi\rangle=|e\rangle$.
+
+c. The coherent superposition
+
+   $$
+   |\psi\rangle=
+   \frac{1}{\sqrt{2}}
+   \left(|e\rangle+|g\rangle\right).
+   $$
+
+d. The state described by the density matrix
+
+   $$
+   \hat{\rho}=
+   \frac{1}{2}
+   \begin{pmatrix}
+   1&i\\
+   -i&1
+   \end{pmatrix}.
+   $$
+
+e. The state described by the Bloch vector
+
+   $$
+   \vec b=
+   \begin{pmatrix}
+   0\\
+   \sqrt{3}/2\\
+   1/2
+   \end{pmatrix}.
+   $$
+
+For all five states:
+
+- Sketch the corresponding Bloch vectors in a three-dimensional coordinate system representing the Bloch sphere.
+- Determine the probabilities of finding the system in the ground and excited states.
+- Verify that $|\vec b|=1$ and $\operatorname{Tr}(\hat{\rho}^2)=1$, as expected for a pure state.
+
+Compare states (c) and (d). Although their ground- and excited-state populations are identical, their Bloch vectors point in different directions. Explain which property of the quantum state accounts for this difference.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+In terms of the Bloch vector components, the density matrix is
+
+$$
+\hat{\rho}=
+\frac{1}{2}
+\begin{pmatrix}
+1+b_z&b_x-ib_y\\
+b_x+ib_y&1-b_z
+\end{pmatrix}.
+$$
+
+For a pure state, it can also be expressed as
+
+$$
+\hat{\rho}=
+\begin{pmatrix}
+|c_e|^2&c_ec_g^*\\
+c_gc_e^*&|c_g|^2
+\end{pmatrix}.
+$$
+
+When reconstructing a ket vector from a density matrix or Bloch vector, you may choose the global phase of the state arbitrarily.
+:::
+
+::: {.callout-note collapse="true"}
+## Worked Solution
+
+Comparing the two representations of the density matrix, we obtain
+
+$$
+\begin{aligned}
+b_x&=2\operatorname{Re}(c_e^*c_g),\\
+b_y&=2\operatorname{Im}(c_e^*c_g),\\
+b_z&=|c_e|^2-|c_g|^2.
+\end{aligned}
+$$
+
+The populations are given by
+
+$$
+P_e=\rho_{ee}=\frac{1+b_z}{2},
+\qquad
+P_g=\rho_{gg}=\frac{1-b_z}{2}.
+$$
+
+**(a) Ground state**
+
+$$
+|\psi\rangle=|g\rangle=
+\begin{pmatrix}
+0\\
+1
+\end{pmatrix}.
+$$
+
+The density matrix and Bloch vector are
+
+$$
+\hat{\rho}=
+\begin{pmatrix}
+0&0\\
+0&1
+\end{pmatrix},
+\qquad
+\vec b=
+\begin{pmatrix}
+0\\
+0\\
+-1
+\end{pmatrix}.
+$$
+
+The Bloch vector points along the negative $z$-axis, toward the south pole of the Bloch sphere.
+
+**(b) Excited state**
+
+$$
+|\psi\rangle=|e\rangle=
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix}.
+$$
+
+The density matrix and Bloch vector are
+
+$$
+\hat{\rho}=
+\begin{pmatrix}
+1&0\\
+0&0
+\end{pmatrix},
+\qquad
+\vec b=
+\begin{pmatrix}
+0\\
+0\\
+1
+\end{pmatrix}.
+$$
+
+The Bloch vector points along the positive $z$-axis, toward the north pole of the Bloch sphere.
+
+**(c) Coherent superposition**
+
+$$
+|\psi\rangle=
+\frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}.
+$$
+
+The density matrix and Bloch vector are
+
+$$
+\hat{\rho}=
+\frac{1}{2}
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix},
+\qquad
+\vec b=
+\begin{pmatrix}
+1\\
+0\\
+0
+\end{pmatrix}.
+$$
+
+The Bloch vector points along the positive $x$-axis, on the equator of the Bloch sphere.
+
+**(d) State specified by the density matrix**
+
+Comparing
+
+$$
+\hat{\rho}=
+\frac{1}{2}
+\begin{pmatrix}
+1&i\\
+-i&1
+\end{pmatrix}
+$$
+
+with the general Bloch vector representation gives
+
+$$
+\vec b=
+\begin{pmatrix}
+0\\
+-1\\
+0
+\end{pmatrix}.
+$$
+
+Choosing $c_e=1/\sqrt{2}$ to be real and positive, the off-diagonal elements require
+
+$$
+c_g=-\frac{i}{\sqrt{2}}.
+$$
+
+The corresponding ket is
+
+$$
+|\psi\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle-i|g\rangle\right)
+=
+\frac{1}{\sqrt{2}}
+\begin{pmatrix}
+1\\
+-i
+\end{pmatrix}.
+$$
+
+The Bloch vector points along the negative $y$-axis, on the equator of the Bloch sphere.
+
+**(e) State specified by the Bloch vector**
+
+Substituting the given Bloch vector into the density matrix representation gives
+
+$$
+\hat{\rho}=
+\frac{1}{4}
+\begin{pmatrix}
+3&-i\sqrt{3}\\
+i\sqrt{3}&1
+\end{pmatrix}.
+$$
+
+From the diagonal elements, we obtain
+
+$$
+|c_e|^2=\frac{3}{4},
+\qquad
+|c_g|^2=\frac{1}{4}.
+$$
+
+Choosing $c_e=\sqrt{3}/2$ to be real and positive, the off-diagonal elements require $c_g=i/2$.
+
+Hence,
+
+$$
+|\psi\rangle=
+\frac{\sqrt{3}}{2}|e\rangle+
+\frac{i}{2}|g\rangle
+=
+\frac{1}{2}
+\begin{pmatrix}
+\sqrt{3}\\
+i
+\end{pmatrix}.
+$$
+
+The Bloch vector lies in the $yz$-plane and forms an angle of $60^\circ$ with the positive $z$-axis.
+
+**Ground- and excited-state populations**
+
+The results for all five states are summarized below.
+
+| State | $P_g$ | $P_e$ | Bloch vector |
+|:-----:|:-----:|:-----:|:-------------|
+| (a) | $1$ | $0$ | $(0,0,-1)$ |
+| (b) | $0$ | $1$ | $(0,0,1)$ |
+| (c) | $1/2$ | $1/2$ | $(1,0,0)$ |
+| (d) | $1/2$ | $1/2$ | $(0,-1,0)$ |
+| (e) | $1/4$ | $3/4$ | $(0,\sqrt{3}/2,1/2)$ |
+
+**Purity**
+
+All five Bloch vectors have unit length. For state (e), for example,
+
+$$
+|\vec b|^2=
+\frac{3}{4}+\frac{1}{4}=1.
+$$
+
+Using the general relation
+
+$$
+\operatorname{Tr}(\hat{\rho}^2)
+=\frac{1}{2}\left(1+|\vec b|^2\right),
+$$
+
+we find
+
+$$
+\operatorname{Tr}(\hat{\rho}^2)=1
+$$
+
+for all five states, confirming that they are pure states.
+
+**Comparison of states (c) and (d)**
+
+The two states
+
+$$
+|\psi_c\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle+|g\rangle\right),
+$$
+
+and
+
+$$
+|\psi_d\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle-i|g\rangle\right)
+$$
+
+have identical ground- and excited-state populations but differ in the relative phase between their probability amplitudes.
+
+The relative phase is reflected in the off-diagonal elements of the density matrix and determines the azimuthal direction of the Bloch vector.
+
+Although a measurement of the populations alone cannot distinguish the two states, their different relative phases lead to different responses to subsequent coherent excitation.
+:::
+
+
+### P7.4. Bloch Sphere Dynamics and Atomic Clocks
+
+A two-level hyperfine system is driven by external coherent radiation with detuning $\delta=\omega_L-\omega_0$ and Rabi frequency $\Omega_0$.
+
+Neglecting spontaneous decay, the time evolution of the Bloch vector is described by
+
+$$
+\frac{d\vec b}{dt}
+=-\vec{\Omega}\times\vec b,
+\qquad
+\vec{\Omega}=
+\begin{pmatrix}
+\Omega_0\\
+0\\
+\delta
+\end{pmatrix}.
+$$
+
+The system is initially in its ground state. We will investigate its evolution under a sequence of coherent pulses separated by a period of free evolution, as used in *Ramsey spectroscopy* and atomic clocks.
+
+**Tasks**
+
+a. Write down the Bloch vector corresponding to the initial ground state.
+
+b. Apply a pulse with $\Omega_0\gg|\delta|$ and duration $\tau=\pi/(2\Omega_0)$. Neglect the detuning during the pulse. Around which axis and by which angle does the Bloch vector rotate? Determine the resulting Bloch vector and the corresponding ket vector.
+
+c. After the pulse, the external radiation is switched off, such that $\Omega_0=0$, while the detuning $\delta$ remains finite in the rotating frame. Around which axis does the Bloch vector now rotate?
+
+d. Assuming positive detuning, determine the shortest time of free evolution required to reach the state
+
+   $$
+   |\psi\rangle=
+   \frac{1}{\sqrt{2}}
+   \left(|e\rangle+i|g\rangle\right).
+   $$
+
+e. Apply a second pulse with the same Rabi frequency, duration, and phase as the first pulse. Determine the resulting Bloch vector and ket vector. What is the probability of finding the system in the excited state?
+
+f. What state would you obtain if the same pulse were instead applied to the state
+
+   $$
+   |\psi\rangle=
+   \frac{1}{\sqrt{2}}
+   \left(|e\rangle-|g\rangle\right)?
+   $$
+
+g. Explain qualitatively how measuring the excited-state population after the second pulse can provide information about the detuning $\delta$.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+Sketch the trajectory of the Bloch vector during each stage of the pulse sequence. It may be easier to solve the problem geometrically than by solving the differential equations explicitly.
+
+Pay attention to the minus sign in the Bloch equation. The Bloch vector rotates around $\vec{\Omega}$ in the negative sense according to the right-hand rule.
+:::
+
+::: {.callout-note collapse="true"}
+## Worked Solution
+
+**(a) Initial state**
+
+The ground state corresponds to the Bloch vector
+
+$$
+\vec b(0)=
+\begin{pmatrix}
+0\\
+0\\
+-1
+\end{pmatrix}.
+$$
+
+It points toward the south pole of the Bloch sphere.
+
+**(b) First pulse**
+
+Neglecting the detuning during the pulse, we have
+
+$$
+\vec{\Omega}\approx
+\begin{pmatrix}
+\Omega_0\\
+0\\
+0
+\end{pmatrix}.
+$$
+
+The Bloch vector rotates around the $x$-axis through the angle
+
+$$
+\theta=-\Omega_0\tau=-\frac{\pi}{2}.
+$$
+
+After the pulse, the Bloch vector is
+
+$$
+\vec b_1=
+\begin{pmatrix}
+0\\
+-1\\
+0
+\end{pmatrix}.
+$$
+
+The corresponding density matrix is
+
+$$
+\hat{\rho}_1=
+\frac{1}{2}
+\begin{pmatrix}
+1&i\\
+-i&1
+\end{pmatrix},
+$$
+
+and the ket vector, up to a global phase, is
+
+$$
+\boxed{
+|\psi_1\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle-i|g\rangle\right)
+}.
+$$
+
+The system is now in an equal coherent superposition of the ground and excited states.
+
+**(c) Free evolution**
+
+When the external radiation is switched off, $\Omega_0=0$, and
+
+$$
+\vec{\Omega}=
+\begin{pmatrix}
+0\\
+0\\
+\delta
+\end{pmatrix}.
+$$
+
+The Bloch vector rotates around the $z$-axis through an angle
+
+$$
+\theta=-\delta T,
+$$
+
+where $T$ is the free-evolution time.
+
+Starting from $\vec b_1=(0,-1,0)$, the Bloch vector evolves according to
+
+$$
+\vec b(T)=
+\begin{pmatrix}
+-\sin(\delta T)\\
+-\cos(\delta T)\\
+0
+\end{pmatrix}.
+$$
+
+The ground- and excited-state populations remain constant during free evolution, while the relative phase changes.
+
+**(d) Required free-evolution time**
+
+The desired state
+
+$$
+|\psi\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle+i|g\rangle\right)
+$$
+
+corresponds to the Bloch vector
+
+$$
+\vec b_2=
+\begin{pmatrix}
+0\\
+1\\
+0
+\end{pmatrix}.
+$$
+
+To reach this state, the Bloch vector must rotate from the negative to the positive $y$-axis, corresponding to a rotation through an angle of magnitude $\pi$.
+
+For positive detuning, the shortest required free-evolution time is therefore
+
+$$
+\boxed{
+T=\frac{\pi}{\delta}
+}.
+$$
+
+**(e) Second pulse**
+
+The second pulse again rotates the Bloch vector around the $x$-axis through an angle of $-\pi/2$.
+
+Starting from
+
+$$
+\vec b_2=
+\begin{pmatrix}
+0\\
+1\\
+0
+\end{pmatrix},
+$$
+
+the resulting Bloch vector is
+
+$$
+\vec b_3=
+\begin{pmatrix}
+0\\
+0\\
+-1
+\end{pmatrix}.
+$$
+
+The system returns to the ground state,
+
+$$
+|\psi_3\rangle=|g\rangle,
+$$
+
+and the probability of finding it in the excited state is
+
+$$
+\boxed{P_e=0}.
+$$
+
+**(f) Second pulse applied to a different state**
+
+The state
+
+$$
+|\psi\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle-|g\rangle\right)
+$$
+
+corresponds to the Bloch vector
+
+$$
+\vec b=
+\begin{pmatrix}
+-1\\
+0\\
+0
+\end{pmatrix}.
+$$
+
+Since the Bloch vector is parallel to the rotation axis, its direction does not change during the pulse.
+
+The system remains in the same state, apart from an overall phase,
+
+$$
+|\psi\rangle=
+\frac{1}{\sqrt{2}}
+\left(|e\rangle-|g\rangle\right),
+$$
+
+and the excited-state population is
+
+$$
+P_e=\frac{1}{2}.
+$$
+
+**(g) Determination of the detuning**
+
+For an arbitrary free-evolution time $T$, the Bloch vector immediately before the second pulse is
+
+$$
+\vec b(T)=
+\begin{pmatrix}
+-\sin(\delta T)\\
+-\cos(\delta T)\\
+0
+\end{pmatrix}.
+$$
+
+The second pulse rotates this vector around the $x$-axis through an angle of $-\pi/2$, resulting in
+
+$$
+\vec b_{\mathrm{final}}=
+\begin{pmatrix}
+-\sin(\delta T)\\
+0\\
+\cos(\delta T)
+\end{pmatrix}.
+$$
+
+The final excited-state population is therefore
+
+$$
+\begin{aligned}
+P_e(\delta)
+&=\frac{1+b_z}{2}\\
+&=\frac{1+\cos(\delta T)}{2}.
+\end{aligned}
+$$
+
+Using a trigonometric identity, we obtain
+
+$$
+\boxed{
+P_e(\delta)=
+\cos^2\left(\frac{\delta T}{2}\right)
+}.
+$$
+
+This is the Ramsey excitation spectrum in the limit of short pulses.
+
+The detuning determines the relative phase accumulated during free evolution. The second pulse converts this relative phase into a population difference, which can be measured experimentally.
+
+Increasing the free-evolution time $T$ makes the excitation spectrum narrower and allows smaller frequency differences to be resolved.
+:::
+
+
+## Radiation Pressure and Laser Cooling
+
+### P7.5. Zeeman Slower
+
+Consider a two-level atom with excited-state decay rate $\gamma$ and saturation intensity $I_{\mathrm{sat}}$, illuminated by a near-resonant laser beam of intensity $I$ and detuning $\delta=\omega_L-\omega_0$.
+
+The steady-state excited-state population is
+
+$$
+\rho_{ee}=
+\frac{1}{2}
+\frac{I/I_{\mathrm{sat}}}
+{1+I/I_{\mathrm{sat}}+4\delta^2/\gamma^2}.
+$$
+
+Each absorbed photon transfers momentum $\hbar\vec k$ to the atom. Photons emitted by spontaneous decay transfer momentum in different directions, such that their average momentum transfer vanishes.
+
+This allows us to exert a directed force on an atom using resonant laser radiation.
+
+**Tasks**
+
+a. Using the steady-state excited-state population $\rho_{ee}$, determine the average photon scattering rate and write down an expression for the scattering force $\vec F$.
+
+b. What is the maximum achievable scattering force when optimizing both the laser intensity and detuning? Under which conditions is this limit approached?
+
+c. Consider an atom of mass $m$ that starts at $z=0$ with initial velocity $v_0$ and moves in the positive $z$-direction. The laser beam propagates in the opposite direction, with wave vector $\vec k=-k\hat{\vec z}$.
+
+   Determine the effective detuning experienced by the moving atom, taking into account the Doppler shift. Use this result to write down an expression for the decelerating force $F_z(I,\delta,v_z)$.
+
+d. Assume that the magnitude of the scattering force $F_0$ remains constant during the deceleration, such that $F_z=-F_0$. Using Newtonian mechanics, derive an expression for the velocity $v_z(z)$ as a function of the position $z$.
+
+e. Determine the minimum distance required to bring the atom to rest if the maximum scattering force is maintained throughout the deceleration.
+
+f. As the atom slows down, its Doppler shift changes. To compensate for this change, a position-dependent magnetic field $B(z)$ is applied, shifting the atomic transition frequency according to
+
+   $$
+   \omega_0(B)=
+   \omega_0+\frac{\mu'B(z)}{\hbar},
+   $$
+
+   where $\mu'$ is the effective differential magnetic moment, defined by the Zeeman shift above.
+
+   Determine the magnetic field profile $B(z)$ required to keep the laser resonant with the moving atom throughout the deceleration.
+
+g. Explain qualitatively why a spatially varying magnetic field is necessary in a Zeeman slower and why a constant-frequency laser alone cannot efficiently decelerate atoms over a large velocity range.
+
+::: {.callout-tip collapse="true"}
+## Hint
+
+The photon scattering rate is determined by the spontaneous decay rate and the steady-state excited-state population.
+
+For a moving atom, the laser frequency in the rest frame of the atom is approximately
+
+$$
+\omega_L'=\omega_L-\vec k\cdot\vec v.
+$$
+
+To determine the velocity as a function of position rather than time, use
+
+$$
+\frac{dv_z}{dt}
+=
+\frac{dv_z}{dz}\frac{dz}{dt}
+=
+v_z\frac{dv_z}{dz}.
+$$
+
+For the magnetic field profile, require that the Doppler-shifted laser frequency equals the Zeeman-shifted atomic transition frequency at every position.
+:::
+
+::: {.callout-note collapse="true"}
+## Worked Solution
+
+**(a) Photon scattering rate and scattering force**
+
+The average photon scattering rate is
+
+$$
+R_{\mathrm{sc}}=\gamma\rho_{ee}.
+$$
+
+Since the average momentum transferred to the atom per scattering cycle is $\hbar\vec k$, the scattering force is
+
+$$
+\vec F=\hbar\vec k R_{\mathrm{sc}}.
+$$
+
+Substituting the steady-state excited-state population gives
+
+$$
+\boxed{
+\vec F=
+\frac{\hbar\vec k\gamma}{2}
+\frac{I/I_{\mathrm{sat}}}
+{1+I/I_{\mathrm{sat}}+4\delta^2/\gamma^2}
+}.
+$$
+
+**(b) Maximum scattering force**
+
+The scattering rate is maximized on resonance, $\delta=0$. In the limit of high laser intensity, $I\gg I_{\mathrm{sat}}$, the excited-state population approaches
+
+$$
+\rho_{ee}\rightarrow\frac{1}{2}.
+$$
+
+The maximum scattering rate is therefore
+
+$$
+R_{\mathrm{sc,max}}=\frac{\gamma}{2},
+$$
+
+and the maximum scattering force is
+
+$$
+\boxed{
+F_{\max}=\frac{\hbar k\gamma}{2}
+}.
+$$
+
+**(c) Scattering force on a moving atom**
+
+The effective detuning in the rest frame of the atom is
+
+$$
+\delta_{\mathrm{eff}}
+=\omega_L-\vec k\cdot\vec v-\omega_0.
+$$
+
+Since the atom moves in the positive $z$-direction and the laser propagates in the negative $z$-direction,
+
+$$
+\vec k\cdot\vec v=-kv_z.
+$$
+
+Consequently,
+
+$$
+\boxed{
+\delta_{\mathrm{eff}}=\delta+kv_z
+}.
+$$
+
+The scattering force points in the direction of the laser beam, opposite to the atomic velocity. Its $z$-component is
+
+$$
+\boxed{
+F_z(I,\delta,v_z)=
+-\frac{\hbar k\gamma}{2}
+\frac{I/I_{\mathrm{sat}}}
+{1+I/I_{\mathrm{sat}}+
+4(\delta+kv_z)^2/\gamma^2}
+}.
+$$
+
+**(d) Velocity as a function of position**
+
+Assuming a constant decelerating force, Newton's equation of motion is
+
+$$
+m\frac{dv_z}{dt}=-F_0.
+$$
+
+Using
+
+$$
+\frac{dv_z}{dt}=v_z\frac{dv_z}{dz},
+$$
+
+we obtain
+
+$$
+mv_z\frac{dv_z}{dz}=-F_0.
+$$
+
+Separating variables and integrating,
+
+$$
+m\int_{v_0}^{v_z}v'\,dv'
+=-F_0\int_0^z dz'.
+$$
+
+This gives
+
+$$
+\frac{m}{2}(v_z^2-v_0^2)=-F_0z.
+$$
+
+Solving for the velocity, we obtain
+
+$$
+\boxed{
+v_z(z)=
+\sqrt{v_0^2-\frac{2F_0}{m}z}
+}.
+$$
+
+The same result follows from the work-energy theorem.
+
+**(e) Minimum stopping distance**
+
+The stopping distance $L$ is obtained by setting $v_z(L)=0$:
+
+$$
+L=\frac{mv_0^2}{2F_0}.
+$$
+
+For the maximum scattering force,
+
+$$
+F_0=F_{\max}=\frac{\hbar k\gamma}{2},
+$$
+
+the minimum stopping distance is
+
+$$
+\boxed{
+L_{\min}=
+\frac{mv_0^2}{\hbar k\gamma}
+}.
+$$
+
+This represents an ideal lower limit on the length of a Zeeman slower. In practice, the decelerating force is chosen below its maximum value.
+
+**(f) Magnetic field profile**
+
+In the presence of the magnetic field, the effective detuning becomes
+
+$$
+\begin{aligned}
+\delta_{\mathrm{eff}}(z)
+&=\omega_L+kv_z(z)-\omega_0(B)\\
+&=\delta+kv_z(z)-\frac{\mu'B(z)}{\hbar}.
+\end{aligned}
+$$
+
+To keep the laser resonant with the moving atom, we require
+
+$$
+\delta_{\mathrm{eff}}(z)=0.
+$$
+
+Solving for the magnetic field gives
+
+$$
+B(z)=
+\frac{\hbar}{\mu'}
+\left(\delta+kv_z(z)\right).
+$$
+
+Substituting the velocity profile derived in part (d), we obtain
+
+$$
+\boxed{
+B(z)=
+\frac{\hbar}{\mu'}
+\left(
+\delta+
+k\sqrt{v_0^2-\frac{2F_0}{m}z}
+\right)
+}.
+$$
+
+Using the stopping distance
+
+$$
+L=\frac{mv_0^2}{2F_0},
+$$
+
+the magnetic field profile can also be written as
+
+$$
+\boxed{
+B(z)=
+\frac{\hbar\delta}{\mu'}
++
+\frac{\hbar kv_0}{\mu'}
+\sqrt{1-\frac{z}{L}}
+}.
+$$
+
+**(g) Role of the spatially varying magnetic field**
+
+As the atom slows down, its Doppler shift decreases. Without a compensating mechanism, the atom would gradually move out of resonance with the laser, reducing the photon scattering rate and the decelerating force.
+
+The spatially varying magnetic field compensates for the changing Doppler shift by shifting the atomic transition frequency through the Zeeman effect.
+
+This allows the atom to remain near resonance with a constant-frequency laser throughout the deceleration process.
+:::
