@@ -49,10 +49,31 @@ These lecture notes grew out of his undergraduate course in Atomic Physics. They
 
 ---
 
+## Use of Artificial Intelligence
+
+AI-assisted tools, including ChatGPT, have been used in the development
+of these lecture notes to support text editing, the refinement of
+explanations, the development of numerical examples and visualizations,
+and the implementation of some of the accompanying Python code.
+
+The author retains full responsibility for all content, including its
+scientific accuracy, pedagogical approach, and technical implementation.
+
+---
+
 ## How to cite
 
 If you use these notes in your own work, please cite them as:
 
-> Daniel Fischer, *Introduction to Atomic, Molecular, and Optical Physics*, online lecture notes, Missouri University of Science and Technology, (CC BY 4.0). Available online at: [fsch-d.github.io]
+> Daniel Fischer, *Introduction to Atomic, Molecular, and Optical
+> Physics*, online lecture notes, Missouri University of Science
+> and Technology (CC BY 4.0).
+> DOI: [10.5281/zenodo.18463940](https://doi.org/10.5281/zenodo.18463940).
+
+The continuously updated version of these lecture notes is available
+at [fsch-d.github.io](https://fsch-d.github.io/).
+
+Archived editions are available through Zenodo. When referring to
+a specific archived edition, please use its version-specific DOI.
 
 ---

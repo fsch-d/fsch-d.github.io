@@ -2949,7 +2949,7 @@
     "href": "about.html#how-to-cite",
     "title": "About these lecture notes",
     "section": "How to cite",
-    "text": "How to cite\nIf you use these notes in your own work, please cite them as:\n\nDaniel Fischer, Introduction to Atomic, Molecular, and Optical Physics, online lecture notes, Missouri University of Science and Technology, (CC BY 4.0). Available online at: [fsch-d.github.io]"
+    "text": "How to cite\nIf you use these notes in your own work, please cite them as:\n\nDaniel Fischer, Introduction to Atomic, Molecular, and Optical Physics, online lecture notes, Missouri University of Science and Technology (CC BY 4.0). DOI: 10.5281/zenodo.18463940.\n\nThe continuously updated version of these lecture notes is available at fsch-d.github.io.\nArchived editions are available through Zenodo. When referring to a specific archived edition, please use its version-specific DOI."
   },
   {
     "objectID": "mod8/rwa_rabi.html",
@@ -4837,5 +4837,12 @@
       "6 Multi-Electron Atoms",
       "6.4 Shell Model and Periodic Table"
     ]
+  },
+  {
+    "objectID": "about.html#use-of-artificial-intelligence",
+    "href": "about.html#use-of-artificial-intelligence",
+    "title": "About these lecture notes",
+    "section": "Use of Artificial Intelligence",
+    "text": "Use of Artificial Intelligence\nAI-assisted tools, including ChatGPT, have been used in the development of these lecture notes to support text editing, the refinement of explanations, the development of numerical examples and visualizations, and the implementation of some of the accompanying Python code.\nThe author retains full responsibility for all content, including its scientific accuracy, pedagogical approach, and technical implementation."
   }
 ]
