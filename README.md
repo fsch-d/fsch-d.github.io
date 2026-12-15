@@ -1,10 +1,7 @@
-# fsch-d.github.io
+## License
 
- %%%#git init
+The original content of these lecture notes is licensed under the
+[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-%%git add .
-%%git commit -m "First commit"
-
- %%%#git remote add origin https://github.com/your-username/your-repo-name.git
-
-%%git push -u origin main
+Third-party material remains subject to its respective copyright
+and licensing terms, as indicated in the lecture notes.
