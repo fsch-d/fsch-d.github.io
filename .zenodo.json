@@ -1,0 +1,35 @@
+{
+  "title": "Introduction to Atomic, Molecular, and Optical Physics",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "creators": [
+    {
+      "name": "Fischer, Daniel",
+      "affiliation": "Missouri University of Science and Technology",
+      "orcid": "0000-0003-3870-9843"
+    }
+  ],
+  "description": "<p>These lecture notes provide an introduction to atomic, molecular, and optical (AMO) physics at the advanced undergraduate and introductory graduate level.</p><p>Topics include quantum mechanics, hydrogenic atoms, fine and hyperfine structure, interactions with electromagnetic radiation, atomic transitions and spectroscopy, many-electron atoms, molecular structure and spectroscopy, coherent laser–atom interactions, optical Bloch equations, laser cooling, and Ramsey spectroscopy.</p><p>The material combines theoretical derivations with numerical examples, Python code, interactive visualizations, and practice problems. The lecture notes were developed for teaching atomic physics at Missouri University of Science and Technology.</p><p>The continuously updated online version is available at <a href=\"https://fsch-d.github.io/\">https://fsch-d.github.io/</a>.</p><p>The original content is licensed under CC BY 4.0. Third-party material remains subject to its respective copyright and licensing terms.</p>",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "language": "eng",
+  "keywords": [
+    "Atomic physics",
+    "Molecular physics",
+    "Optical physics",
+    "AMO physics",
+    "Quantum mechanics",
+    "Spectroscopy",
+    "Light–matter interactions",
+    "Physics education",
+    "Lecture notes"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://fsch-d.github.io/",
+      "scheme": "url",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication"
+    }
+  ]
+}
