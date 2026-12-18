@@ -7,7 +7,7 @@ format:
   html:
     include-in-header:
       text: |
-        <meta name="google-site-verification" content="21RE9_PY5tEqEJ0wGgmEvqK8Ub2NrGq51TGpgY-_pWk" />
+        <meta name="google-site-verification" content="XVhHWuHv5hdegS9j1VfGgdoUhhIzfwk-1FhJg34gfFc" />
         <meta name="msvalidate.01" content="DC04BF69459E2454A344F6D179320B96" />
         <meta name="description" content="Introduction to atomic, molecular, and optical physics: quantum mechanics, atomic structure, spectroscopy, molecular physics, and laser–atom interactions.">
 ---
